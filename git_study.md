@@ -76,6 +76,18 @@ warning: You appear to have cloned an empty repository.
 
 
 
+## 2018-01-17
+
+###[21:53]查看 `git`每次的入库详情
+
+```shell
+1、git log --name-status   #每次修改的文件列表，显示状态
+2、git log --name-only     #每次修改的文件列表
+3、git log --stat          #每次修改的文件列表，及文件修改的统计
+4、git whatchanged --stat  #每次修改的文件列表，及文件修改的统计
+5、git show                #显示最后一次的文件改变的具体内容
+```
+
 
 
 
