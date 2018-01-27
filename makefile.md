@@ -454,5 +454,12 @@ http://www.gnu.org/savannah-checkouts/gnu/make/manual/html_node/Variables_002fRe
 $@  $% $< $? $^  $+  $|  $*  $(@D)  $(@F) $(*D) $(%D) $(%F) $(<D) $(<F) $(+D) $(+F) $(?D)  $(?F)
 ```
 
+##十一、报错:`"时钟错误的问题"`
 
+```shell
+# 工程 make 时出现"时钟错误的问题"解决方案
+# 先 ls -l 查看日期不正确的文件
+# 然后 touch 之，或者
+find ./ -type f | xargs touch
+```
 
