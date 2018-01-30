@@ -962,3 +962,37 @@ awk有3个不同版本: awk、nawk和gawk，未作特别说明，一般指gawk�
 
 
 
+## 10、串口抓包工具`jpnevulator`
+
+### A、官网
+
+```
+https://jpnevulator.snarl.nl
+```
+
+### B、[源码包](./2018-01/jpnevulator-2.3.4.tgz)
+
+### C、安装
+
+```shell
+tar -xf jpnevulator-2.3.4.tgz
+make && make install
+```
+
+### D、用法
+
+#### 1）、支持同时打开多串口抓包
+
+```shell
+$ jpnevulator --ascii --timing-print --tty /dev/ttyS0:SB9600d --tty "/dev/ttyUSB0:Motorola MTM800" --read
+2006-05-30 13:23:49.461075: SB9600d
+00 00 05 3B 0D 00 00 05                         ...;....
+2006-05-30 13:23:49.461113: Motorola MTM800
+00 05 3B 0D 00 00 05 3B 0D                      ..;....;.
+2006-05-30 13:23:49.473074: SB9600d
+3B 0D 00 00 05 3B 0D                            ;....;.
+2006-05-30 13:23:49.473105: Motorola MTM800
+00 12 05 06 39 00 12 05 06 39 1F 00 22 80 00 0E ....9....9.."...
+$ 
+```
+
