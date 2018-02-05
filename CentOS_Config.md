@@ -117,15 +117,60 @@ username map = /etc/samba/smbusers
 
 ## 十一、vsfptd 配置
 
-```shell
+##十二、无网络情况下，CentOS7如何安装最新 Firefox
 
-```
+###1、首先到官网上下载最新的 Linux相应版本
 
+> 官网`http://www.firefox.com.cn/download#more`
+>
+> 我是 CentOS7 x86_64环境，选择`linux 64-bit 中文版`，然后下载到相应的安装包
+>
+> [Firefox-latest-x86_64.tar.bz2](http://download.csdn.net/download/u013752213/10241228)
 
+### 2、具体安装步骤
 
-
-
-
+>####A、下载Linux版本的Firefox，因为我的是64位故选择的安装包是：”Firefox-latest-x86_64.tar.bz2“。
+>
+>#### B、解压之
+>
+>```shell
+># tar -xf Firefox-latest-x86_64.tar.bz2
+># cd firefox
+>```
+>
+>#### C、删除系统默认安装的 firefox，通常位于 `/usr/lib64`下
+>
+>```shell
+># rm /usr/lib64/firefox -rf
+>```
+>
+>#### D、将当前新版 `firefox` 子目录复制到`/usr/lib64`目录下
+>
+>```shell
+># cp ./firefox /usr/lib64
+>```
+>
+>#### E、进入`/usr/bin`，删除其下的 `firefox` 脚本
+>
+>```shell
+># cd /usr/bin
+># rm firefox -rf
+>```
+>
+>#### F、回到主目录或者根目录，创建一个软链接，指向 `/usr/lib64/firefox/firefox`
+>
+>```shell
+># cd 
+># ln -s /usr/lib64/firefox/firefox /usr/bin/firefox
+>```
+>
+>#### G、查看最新版本
+>
+>```shell
+># firefox -v
+>```
+>
+>
 
 
 
