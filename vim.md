@@ -422,3 +422,11 @@ nmap <F6> :cclose<CR>
 > :qa!
 > ```
 
+## 4、字符串替换
+
+```shell
+:1,$s/old_str/new_str/g
+```
+
+j
+
