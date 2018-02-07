@@ -1,4 +1,4 @@
-Welcome to the HateIron wiki!
+#Welcome to the HateIron wiki!
 
 | Home| CentOS QT Install| CentOS_Config | 代码托管平台 | 
 | -------- | -----: | :----: | :--:|
