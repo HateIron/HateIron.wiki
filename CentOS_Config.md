@@ -172,5 +172,33 @@ username map = /etc/samba/smbusers
 >
 >
 
+## 十三、CentOS 7 下面安装极点五笔
+
+> ###1、从百度网盘下载一份极点五笔的 `linux`安装包
+>
+> ### 2、解压之，得到三个文件
+>
+> ```shell
+> #ls
+> vissible.db
+> vissible.gif
+> vissible.txt
+> # su root
+> # cp vissible.db  /usr/share/ibus-table/tables
+> # cp vissible.gif /usr/share/ibus-table/icons
+> ```
+>
+> ###3、具体界面操作
+>
+> 右击右上角的输入法图标，弹出一对话框，选择`Region & Language Settings`，然后在 `imput source `下点击加号，找到极点五笔
+>
+> ### 4、将无用重复的中文/英文选项删除，保持清爽
+>
+> ### 5、输入法切换
+>
+> ​    默认输入法的切换快捷键为 'supper + space'，实际上 supper 键就是  win 键
+
+
+
 
 

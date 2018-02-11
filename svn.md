@@ -235,3 +235,21 @@
 >
 >
 
+##二、[2018-02-11 7:38] svn 客户端进行`svn log`时报错怎么办
+
+> #### 进行 svn log 操作时，老是提示 offline，然后无法查看 log。
+>
+> 解决方案：
+>
+> ​	首先切换到服务器，打开配置文件
+>
+> ```shell
+> vim /home/svn_root/repository/conf/svnserve.conf
+> ```
+>
+> 然后将 anon-access=none。 这一句配好。它的默认值是 anon-access=read，要改掉
+
+
+
+s
+
