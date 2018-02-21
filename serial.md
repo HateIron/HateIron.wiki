@@ -58,7 +58,11 @@ DB9的连接，按标准定义接线：                          水晶头568B�
 
 ## 6、windows 上的串口驱动
 
+
+
 ## 7、[linux 串口驱动(转载)](http://blog.csdn.net/w282529350/article/details/7378388)
+
+###例一、
 
 ```c
 //串口相关的头文件    
@@ -91,7 +95,7 @@ int UART0_Open(int fd,char* port)
     {    
         perror("Can't Open Serial Port");    
         return(FALSE);    
-    }    
+    } 
     //恢复串口为阻塞状态                                   
     if(fcntl(fd, F_SETFL, 0) < 0)    
     {    
@@ -163,7 +167,7 @@ int UART0_Set(int fd,int speed,int flow_ctrl,int databits,int stopbits,int parit
         {                 
             cfsetispeed(&options, speed_arr[i]);     
             cfsetospeed(&options, speed_arr[i]);      
-        }    
+        }
     }         
        
     //修改控制模式，保证程序不会占用串口    
@@ -191,13 +195,13 @@ int UART0_Set(int fd,int speed,int flow_ctrl,int databits,int stopbits,int parit
     options.c_cflag &= ~CSIZE;    
     switch (databits)    
     {      
-        case 5    :    
-                     options.c_cflag |= CS5;    
-                     break;    
-        case 6    :    
-                     options.c_cflag |= CS6;    
-                     break;    
-        case 7    :        
+        case 5:    
+                 options.c_cflag |= CS5;    
+                 break;    
+        case 6:    
+                 options.c_cflag |= CS6;    
+                 break;    
+        case 7:        
                  options.c_cflag |= CS7;    
                  break;    
         case 8:        
@@ -254,7 +258,8 @@ int UART0_Set(int fd,int speed,int flow_ctrl,int databits,int stopbits,int parit
     //options.c_lflag &= ~(ISIG | ICANON);    
        
     //设置等待时间和最小接收字符    
-    options.c_cc[VTIME] = 1; /* 读取一个字符等待1*(1/10)s */      
+    options.c_cc[VTIME] = 1;/*读取一个字符等待1*(1/10)s时间单位100ms,即0.1秒
+    */
     options.c_cc[VMIN] = 1; /* 读取字符的最少个数为1 */    
        
     //如果发生数据溢出，接收数据，但是不再读取 刷新收到的数据但是不读    
@@ -344,13 +349,11 @@ int UART0_Send(int fd, char *send_buf,int data_len)
        
     len = write(fd,send_buf,data_len);    
     if (len == data_len )    
-    {    
-        printf("send data is %s\n",send_buf);  
+    {
         return len;    
     }         
     else       
-    {    
-                   
+    {
         tcflush(fd,TCOFLUSH);    
         return FALSE;    
     }
@@ -407,11 +410,21 @@ int main(int argc, char **argv)
                 printf("cannot receive data\n");    
             }    
             sleep(2);    
-        }                
+        }
         UART0_Close(fd);     
     }    
 }    
 ```
+
+
+
+### 例二、
+
+```
+需要敲代码
+```
+
+
 
 ## 8、linux 命令行操作串口，详细参数
 
@@ -994,5 +1007,21 @@ $ jpnevulator --ascii --timing-print --tty /dev/ttyS0:SB9600d --tty "/dev/ttyUSB
 2006-05-30 13:23:49.473105: Motorola MTM800
 00 12 05 06 39 00 12 05 06 39 1F 00 22 80 00 0E ....9....9.."...
 $ 
+```
+
+### 2）、实战
+
+```shell
+A pc发送：
+# jpnevulator --ascii --tty /dev/ttyS0:SB57600d --write
+01 02 03 04 05 06 07 08 09 0A 0B  回车  #发送有一个 bug，就是0d 会被当成0a接收
+
+# 发送方可以把 --ascii 去掉，就变成了发送十六进制数
+
+B pc 接收：
+# jpnevulator --ascii --timing-print --tty /dev/ttyS0:SB57600d --read
+01 02 03 04 05 06 07 08 09 0A 0B     .....................................
+
+#接收方也可以把 --ascii 去掉，不显示ascii 内容
 ```
 
