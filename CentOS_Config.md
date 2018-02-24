@@ -4,7 +4,7 @@
 
 [TOC]
 
-## 一、CentOS IP 配置
+## 一、CentOS IP 配置（virtual box 中为桥接网卡，混杂模式为拒绝，接入网线复选框选中）
 
 ```shell
 #vi /etc/sysconfig/network-script/ifcfg-eth0
@@ -37,6 +37,9 @@ GATEWAY=192.168.1.254
 ```shell
 # route add default gw 192.168.1.2
 # route del default gw 192.168.32.1
+
+不加这一句导致拼不通外网，浪费许多时间：
+	route add default gw 192.168.43.1
 ```
 
 ##五、打开/关闭网关
@@ -52,6 +55,11 @@ GATEWAY=192.168.1.254
 # vi /etc/resolv.conf
 # nameserver 61.147.37.1
 # nameserver 61.177.7.1
+
+一般配置为下面内容后，虚拟机即可以连接 baidu.com
+vi /etc/resolv.conf 
+nameserver 8.8.8.8
+nameserver 8.8.4.4
 ```
 
 ##七、编辑网关
@@ -66,7 +74,6 @@ GATEWAY=192.168.1.254
 ##八、[smb.conf](http://hateiron.coding.me/2017-12/smb.conf) 标准配置
 
 ```shell
- 
 [global]
 dos charset = GB2312
 unix charset = GB2312
@@ -197,8 +204,6 @@ username map = /etc/samba/smbusers
 > ### 5、输入法切换
 >
 > ​    默认输入法的切换快捷键为 'supper + space'，实际上 supper 键就是  win 键
-
-
 
 
 

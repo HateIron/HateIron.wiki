@@ -37,6 +37,21 @@ test : $(files) shared libdll
 	gcc -L/home/test_code -g -o0 -o test $(files) -lstdc++ -DMACRO=macroName -lshared
 ```
 
+### 6、综合应用示例
+
+```makefile
+INCS = -I./include 
+ifeq ($(OS), mingw)
+    INCS += -I./serial/windows/include
+endif
+
+export INCS
+$(info "incs = $(INCS)")
+$(injfo "OS  = $(OS)")
+```
+
+
+
 
 
 ## 二、支持多种语言的 Makefile 通用模板，更简洁

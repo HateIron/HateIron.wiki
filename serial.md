@@ -58,6 +58,10 @@ DB9的连接，按标准定义接线：                          水晶头568B�
 
 ## 6、windows 上的串口驱动
 
+```
+
+```
+
 
 
 ## 7、[linux 串口驱动(转载)](http://blog.csdn.net/w282529350/article/details/7378388)
@@ -361,8 +365,8 @@ int UART0_Send(int fd, char *send_buf,int data_len)
      
 int main(int argc, char **argv)    
 {    
-    int fd;                            //文件描述符    
-    int err;                           //返回调用函数的状态    
+    int fd;               //文件描述符    
+    int err;              //返回调用函数的状态    
     int len;                            
     int i;    
     char rcv_buf[100];           
@@ -418,10 +422,217 @@ int main(int argc, char **argv)
 
 
 
-### 例二、
+### 例二、此例可单独在PC上成功运行
 
-```
-需要敲代码
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <type.h>
+#include <serial.h>
+#include <parser.h>
+#include <termios.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <fcntl.h>
+
+bool serial_debug = false;
+int fd = 0;
+
+#define BYTE unsigned char
+int speed_arr[] = {B115200, B38400, B57600,
+                   B19200,  B9600,  B4800,
+				   B2400,   B1200,  B300};
+				   
+int name_arr    = {115200,  38400,  57600,
+				   19200,   9600 ,  4800,
+				   2400,    1200,   300};
+				   
+static void usage(void)
+{
+	printf("usage:\n");
+	printf("####### Are you root? ########\n");
+	printf("serial [port name] [baudrate]\n");
+	printf("port name : ttyS0 ttyS1 ttyS2 ...\n");
+	printf("baudrate  : 4800, 9600, ... 57600... 230400\n");
+}
+
+int SetParity(int fd, int DataBits, int StopBits, int Parity)
+{
+	struct termios options;
+	if (tcgetattr(fd, &options) != 0)
+	{
+		perror("configure serial check 1, failed!\n");
+		return -1;
+	}
+	options.c_cflag &= ~CSIZE;
+	
+	switch (DataBits)
+	{
+		case 7:
+			options.c_cflag |= CS7;
+			break;
+		case 8:
+			options.c_cflag |= CS8;
+			break;
+		default:
+			fprintf(st
+			derr, "can't get bit size!\n");
+			return -1;
+	}
+	
+	switch (Parity)
+	{
+		case 'n':
+		case 'N':
+			options.c_cflag &= ~PARENB; /* clear parity enable */
+			options.c_iflag &= ~INPCK ; /* enable parity checking */
+			break;
+		case 'o':
+		case 'O':
+			options.c_cflag |= (PARODD | PARENB); /* set parity to odd */
+			options.c_iflag |= INPCK ;            /* disable parity checking */
+			break;
+		case 'e':
+		case 'E':
+			options.c_cflag |=   PARENB;  /* enable parity */
+			options.c_cflag &=  ~PARODD ; /* use odd parity checking */
+			options.c_iflag |=  INPCK ; /* use odd parity checking */
+			break;
+		case 's':
+		case 'S':
+			options.c_cflag &= ~PARENB; 
+			options.c_iflag &= ~CSTOPB ;
+			break;
+		default:
+			fprintf(stderr, "can't get check bit\n");
+			return -1;
+	}
+	
+	switch (StopBits)
+	{
+		case 1：
+			options.c_iflag &= ~CSTOPB ;
+			break;
+			
+		case 2:
+			options.c_iflag |= CSTOPB ;
+			break;
+		default:
+			fprintf(stderr, "can't get stop bit\n");
+			return -1;
+	}
+	
+	/* set input parity option */
+	if (Parity != 'n')
+	{
+		options.c_iflag |= INPCK;
+	}
+	
+	options.c_cc[VTIME] = 3; /* set one char timeout , unit is 100ms==0.1s */
+	options.c_cc[VMIN]  = 6; /* at least get 6 charactor, read function will break */
+
+	tcflush(fd, TCIFLUSH);
+	
+	if (tcsetattr(fd, TCSANOW, &options) != 0)
+	{
+		perror("configure serial check 2, failed!\n");
+		return -1;
+	}
+	return 0;	
+}	
+
+bool serial_config(int8_t *port_name, u_int32_t baud)
+{
+	printf("serial port %s init (baudrate = %d) ...\n", port_name, baud);
+	char comName[32] = "/dev/";
+	strcat(comName, port_name);
+	fd = open(comName, O_RDWR);
+	if (-1 == fd)
+	{
+		printf("%s open failed!\n", comName);
+		return false;
+	}
+	
+	/* setup the serial port */
+	if (!set_up_serial_port(fd, baud))
+	{
+		printf("setup serial port failed!\n");
+		return false;
+	}
+	
+	if (SetParity(fd, 8, 1, (int)'S') < 0)
+	{
+		printf("parity check configure failed ! \n");
+		return false;
+	}
+	printf(" serial port configure succ!\n");
+	return true;	
+}
+
+static void serial_close(void)
+{
+	if (fd)
+	{
+		close(fd);
+	}
+}
+
+u_int16_t serial_send_data(u_int8_t *send_buf, u_int32_t data_len)
+{
+	int len = write(fd, send_buf, data_len);
+	if (len == data_len)
+	{
+		return len;
+	}
+	else
+	{
+		tcflush(fd, TCOFLUSH);
+		return 0;
+	}
+	return 0;
+}
+
+u_int32_t serial_recv_data(u_int8_t *recv_buf, 
+						   u_int32_t len,
+						   u_int32_t tout)
+{
+	struct timeval tv    = {0, 10*1000}; //10ms
+	fd_set         rdfds;
+	int            ret   = 0;
+	int            iRead = 0;
+	BYTE           tmpBuff[256] = {0};
+
+	memset(recv_buf, 0, sizeof(recv_buf));
+	memset(tmpBuff,  0, sizeof(tmpBuff));
+	
+	FD_ZERO(&rdfds);
+	FD_SET(fd, &rdfds);
+	
+	ret = select(fd+1, &rdfds, NULL, NULL, &tv);
+	if (ret < 0)
+	{
+		printf("select error %d !\n", ret);
+		return iRead;
+	}
+	if (FD_ISSET(fd, &rdfds))
+	{
+		memset(tmpBuff, 0, sizeof(tmpBuff));
+		iRead = read(fd, tmpBuff, sizeof(tmpBuff));
+		if (iRead > 0)
+		{
+			comm_usleep(20);
+			iRead = iRead > 256 ? 256 : iRead;
+			memcpy(recv_buf, tmpBuff, iRead)；
+		}
+		else
+		{
+			printf("\nread error\n");
+		}
+	}
+	return iRead;	
+}
 ```
 
 
