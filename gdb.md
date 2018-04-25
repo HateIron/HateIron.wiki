@@ -4,7 +4,7 @@
 
 ### 一、 项目编译中遇到奇怪问题，gdb 无法跟踪代码，问题解决
 
-```shell
+```powershell
 (gdb)l
 Line number 2 outof range
 ./path/code/serial.c has 1 lines
@@ -18,7 +18,7 @@ Line number 2 outof range
 >
 > #### 于是用vim 打开，`set ff=unix`，然后把`^M`替换成`\r`
 >
-> ```shell
+> ```powershell
 > ^M在 windows的 vim 上没有生成成功，但是在 linux 下成功了
 > 就是按 ctrl-v然后回车，替换命令为
 >  :%s/^M/\r/g
@@ -27,4 +27,10 @@ Line number 2 outof range
 > 只是不知为什么 `dos2unix`工具为什么在这时候失灵
 
 
+
+## 二、 gdb 中代码跟踪时，宏无法打印问题
+
+```powershell
+在 Makefile 中加入参数 -g3 和 --gdwarf-2 ，这样就可以在 gdb 中打印宏了
+```
 

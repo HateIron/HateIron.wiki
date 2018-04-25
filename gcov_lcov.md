@@ -34,7 +34,18 @@ def GatherLcovInfo2Web():
 	run_cmd( 'genhtml -o /usr/local/nginx/html/prj_dir/ /usr/local/nginx/html/prj_dir/my_prj_filtered.info')
 ```
 
+## 四、采用 shell 脚本的写法更简单
 
+```powershell
+mkdir -p /usr/local/nginx/html/PrjLcovDir
+
+rm /usr/local/nginx/html/PrjLcovDir/* -rf
+
+lcov -b ../ -d ./ -c -o /usr/local/nginx/html/PrjLcovDir/Prj.info
+lcov -r /usr/local/nginx/html/PrjLcovDir/Prj.info "/usr/include*" "/usr/lib/*" "/usr/incude/c++/4.8.2/*" "./test_case_frame/*" -o /usr/local/nginx/html/prj_dir/my_prj_filtered.info
+
+genhtml -o /usr/local/nginx/html/prj_dir/ /usr/local/nginx/html/prj_dir/my_prj_filtered.info
+```
 
 
 
