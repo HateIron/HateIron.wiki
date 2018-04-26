@@ -59,3 +59,13 @@ curl -X GET "http://192.168.1.122:8080/job/TestPara/buildWithParameters?token=ma
 
 
 
+## 四、jenkins 设置每2小时构建一次
+
+```powershell
+0	１	＊	＊	＊　＃１点
+0	３	＊	＊	＊　＃３点
+0	５	＊	＊	＊　＃５点
+```
+
+
+
